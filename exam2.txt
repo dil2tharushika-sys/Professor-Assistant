@@ -1,0 +1,31 @@
+Exam Questions
+Q1. In a computer, most processing takes place in__?
+Answer: CPU
+
+Q2. XML stands for __?
+Answer: Extensible Markup Language
+
+Q3. Full form of MAN ?
+Answer: Metropolitan Area Network
+
+Q4. RAM can be treated as the ......... for the computer's processor.
+Answer: Waiting Room
+
+Q5. Who is known as the founder of IBM Company?
+Answer: Thomas J. Watson
+
+Q6. Office LANS, which are scattered geographically on large scale, can be connected by the use of corporate__?
+Answer: WAN (Wide Area Network)
+
+Q7. The ability to recover and read deleted or damaged files from a criminal's computer is an example of a law enforcement speciality called__?
+Answer: Computer Forensics
+
+Q8. What is the personal computer operating system that organizes and uses a graphic desktop  environment?
+Answer: Windows
+
+Q9. In 1999, the Melissa virus was a widely publicised__?
+Answer: E-mail virus
+
+Q10. Full form of NOS ?
+Answer: Network Operating system
+

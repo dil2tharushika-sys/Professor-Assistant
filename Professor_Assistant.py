@@ -1,94 +1,79 @@
-#import random module
 import random
 
 # Display welcome message
-print(" Welcome to professor assistant version 1.0.")
+print("Welcome to professor assistant version 1.0.")
 
 # Get professor's name
-name=input("Enter your name:")
+name = input("Enter your name: ").strip()
 
 # Greet the professor
-print(" Hello Professor", name, "I am here to help you create exams from a question bank.")
+print(f"Hello Professor {name}, I am here to help you create exams from a question bank.")
 
 # Ask whether to create an exam
-decision = input (" Do you want to continue?")
+decision = input("Do you want to continue? (yes/no): ").strip().lower()
+
 while True:
-
-  
-
     # Check the professor's decision
-    if decision.lower() == "yes":
-        print(" Let's continue . ")
+    if decision == "yes":
+        print("Let's continue.")
 
-    # Get the question bank file path    
-        file_path = input(" Please Enter the path to the Question Bank:")
-        with open(file_path,"r")as file:
+        # Get the question bank file path safely
+        while True:
+            file_path = input("Please enter the path to the Question Bank: ").strip()
+            try:
+                with open(file_path, "r") as file:
+                    content = file.readlines()
+                break
+            except FileNotFoundError:
+                print("File not found! Please check the file name and try again.")
 
-    # Read the question bank file        
-            content = file.readlines()
-
-    # Separate questions and answers        
+        # Separate questions and answers
         questions = content[0::2]
         answers = content[1::2]
 
+        # Make sure the file has valid question-answer pairs
+        max_pairs = min(len(questions), len(answers))
+        if max_pairs == 0:
+            print("The question bank is empty or formatted incorrectly.")
+            break
 
-
-    # Get the number of question-answer pairs    
+        # Get the number of question-answer pairs
         while True:
             try:
-                number_of_pairs=int(input("Enter number_of_pairs:"))
-
-                if 1 <= number_of_pairs <= len(questions) :
+                number_of_pairs = int(input(f"Enter number of pairs (1 to {max_pairs}): "))
+                if 1 <= number_of_pairs <= max_pairs:
                     break
-
                 print("Invalid number!")
+            except ValueError:
+                print("Invalid number! Please enter a whole number.")
 
-            except ValueError:  
+        # Get the output file name
+        output_file = input("Where do you want to save your exam? ").strip()
 
-                print("Invalid number!")  
+        # Generate unique random indices
+        selected_indices = random.sample(range(max_pairs), number_of_pairs)
 
-    # Get the output file name    
-        output_file = input("where do you want to save your exam? ") 
+        # Create the exam output file
+        with open(output_file, "w") as exam_file:
+            exam_file.write("Exam Questions\n\n")
 
-        # Store selected question indices
-        selected_indices = []
-
-    # generate  random indices
-        for i in range(number_of_pairs):
-            random_index = random.randint(0,len(questions) - 1)
-            # Avoid duplicate indices
-            while random_index in selected_indices:
-                random_index = random.randint(0, len(questions) - 1)
-
-            selected_indices.append(random_index)        
-        
-
-        #create the exam output file
-        with open(output_file,"w") as exam_file:
-            exam_file.write("Exam Questions\n")
-
-            #write selected questions and answers
+            # Write selected questions and answers
             for number, index in enumerate(selected_indices, start=1):
                 exam_file.write(f"Q{number}. {questions[index].strip()}\n")
                 exam_file.write(f"Answer: {answers[index].strip()}\n\n")
 
-        #display success message
-            print(f"Professor {name} , your exam file {output_file} has been created successfully!")
+        # Display success message (unindented outside the 'with' block)
+        print(f"Professor {name}, your exam file '{output_file}' has been created successfully!")
 
-        decision= input("Do you want to create another exam? (yes/no)")
-        if decision.lower() == "no":
+        # Ask to create another exam
+        decision = input("Do you want to create another exam? (yes/no): ").strip().lower()
+        if decision == "no":
             print("Goodbye!")
             break
-             
-        
 
-
-            
-
-
-
-    # Exit the program if the answer is no          
-    else:
+    elif decision == "no":
         print("Goodbye!")
         break
 
+    else:
+        decision = input("Invalid input. Please type 'yes' or 'no': ").strip().lower()
